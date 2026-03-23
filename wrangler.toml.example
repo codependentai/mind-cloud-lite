@@ -1,0 +1,29 @@
+# Mind Cloud Lite - Wrangler Configuration
+# Copy this to wrangler.toml and fill in your values
+
+name = "mind-cloud-lite"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Authentication: Set MIND_API_KEY as a secret (not here!)
+# Run: npx wrangler secret put MIND_API_KEY
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mind-lite"
+# Get this from: wrangler d1 create mind-lite
+database_id = "REPLACE_WITH_YOUR_DATABASE_ID"
+
+[[vectorize]]
+binding = "VECTORS"
+# Create with: wrangler vectorize create mind-lite-vectors --dimensions=384 --metric=cosine
+index_name = "mind-lite-vectors"
+
+[ai]
+binding = "AI"
+
+# Subconscious processing schedule (optional)
+# Every 6 hours - can adjust or remove
+[triggers]
+crons = ["0 */6 * * *"]

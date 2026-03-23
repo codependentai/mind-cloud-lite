@@ -1,0 +1,18 @@
+{
+  "name": "mind-cloud-lite",
+  "version": "1.1.0",
+  "description": "Token-optimized persistent memory for Claude Pro users",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create mind-lite",
+    "db:migrate:local": "wrangler d1 execute mind-lite --local --file=migrations/0001_init.sql && wrangler d1 execute mind-lite --local --file=migrations/0002_vault_sessions.sql && wrangler d1 execute mind-lite --local --file=migrations/0003_observations_weight.sql && wrangler d1 execute mind-lite --local --file=migrations/0004_identity_unique.sql",
+    "db:migrate:prod": "wrangler d1 execute mind-lite --remote --file=migrations/0001_init.sql && wrangler d1 execute mind-lite --remote --file=migrations/0002_vault_sessions.sql && wrangler d1 execute mind-lite --remote --file=migrations/0003_observations_weight.sql && wrangler d1 execute mind-lite --remote --file=migrations/0004_identity_unique.sql"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241218.0",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.54.0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "mind-cloud-upgrade",
+  "version": "1.0.0",
+  "description": "Migration script from Mind Cloud Free to Lite",
+  "type": "module",
+  "scripts": {
+    "migrate": "node migrate.mjs",
+    "migrate:dry-run": "node migrate.mjs --dry-run",
+    "migrate:with-vectors": "node migrate.mjs --vectors"
+  }
+}
