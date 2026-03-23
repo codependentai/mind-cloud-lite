@@ -161,8 +161,6 @@ interface SubconsciousState {
   processed_at?: string;
   hot_entities?: Array<{name: string; warmth: number; mentions: number; connections: number; type: string}>;
   mood?: {dominant: string; confidence: string};
-  central_nodes?: Array<{name: string; connections: number}>;
-  recurring_patterns?: Array<{entity: string; mentions: number; pattern: string}>;
 }
 
 async function getSubconsciousState(env: Env): Promise<SubconsciousState | null> {
